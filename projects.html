@@ -20,22 +20,23 @@
   <link rel="stylesheet" href="assets/css/style.css">
 
   <style>
-    /* Projects Showcase - Complete Image & Browser Frame Styling */
+    /* Projects Showcase - Complete Image & Browser Frame Styling (Light Theme) */
     .card-brionex {
-      background: #121712 !important;
-      border: 1px solid #1F2A1F !important;
+      background: #FFFFFF !important;
+      border: 1px solid #D4E4CC !important;
       border-radius: 16px !important;
       overflow: hidden !important;
+      box-shadow: 0 4px 20px rgba(101, 163, 13, 0.08) !important;
       transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease !important;
     }
     .card-brionex:hover {
       transform: translateY(-4px) !important;
-      border-color: rgba(163, 230, 53, 0.35) !important;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 30px rgba(163, 230, 53, 0.1) !important;
+      border-color: rgba(101, 163, 13, 0.45) !important;
+      box-shadow: 0 20px 48px rgba(101, 163, 13, 0.14) !important;
     }
     .project-browser-frame {
       position: relative;
-      background: #0A0D0B;
+      background: #F5F8F2;
       overflow: hidden;
       height: 100%;
       display: flex;
@@ -43,15 +44,15 @@
     }
     @media (max-width: 991.98px) {
       .project-browser-frame {
-        border-bottom: 1px solid #1F2A1F;
+        border-bottom: 1px solid #D4E4CC;
       }
     }
     @media (min-width: 992px) {
       .card-brionex .row.g-0 .col-lg-6:first-child .project-browser-frame {
-        border-right: 1px solid #1F2A1F;
+        border-right: 1px solid #D4E4CC;
       }
       .card-brionex .row.g-0.flex-lg-row-reverse .col-lg-6:first-child .project-browser-frame {
-        border-left: 1px solid #1F2A1F;
+        border-left: 1px solid #D4E4CC;
       }
     }
     .project-browser-bar {
@@ -59,8 +60,8 @@
       align-items: center;
       gap: 0.4rem;
       padding: 0.65rem 1rem;
-      background: #141A14;
-      border-bottom: 1px solid #1F2A1F;
+      background: #E8F0E0;
+      border-bottom: 1px solid #D4E4CC;
       flex-shrink: 0;
     }
     .project-browser-dots {
@@ -81,8 +82,8 @@
       margin-left: 0.75rem;
       padding: 0.2rem 0.85rem;
       border-radius: 6px;
-      background: #0A0D0B;
-      color: #8A9A8A;
+      background: #FFFFFF;
+      color: #0A0D0B;
       font-size: 0.76rem;
       font-family: monospace;
       flex: 1;
@@ -90,17 +91,17 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid #D4E4CC;
       transition: color 200ms ease, border-color 200ms ease;
     }
     .card-brionex:hover .project-browser-address {
-      color: #A3E635;
-      border-color: rgba(163, 230, 53, 0.3);
+      color: #3F6212;
+      border-color: rgba(101, 163, 13, 0.45);
     }
     .project-browser-image-wrap {
       position: relative;
       overflow: hidden;
-      background: #0A0D0B;
+      background: #F5F8F2;
       width: 100%;
       display: flex;
       align-items: center;
@@ -122,9 +123,9 @@
       display: inline-block;
       padding: 0.25rem 0.85rem;
       border-radius: 9999px;
-      background: rgba(163, 230, 53, 0.08);
-      border: 1px solid rgba(163, 230, 53, 0.25);
-      color: #A3E635;
+      background: rgba(101, 163, 13, 0.12);
+      border: 1px solid rgba(101, 163, 13, 0.35);
+      color: #2D5A0D;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
