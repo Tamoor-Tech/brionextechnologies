@@ -314,8 +314,8 @@ body.home .home-belt-card img {
   object-fit: cover;
   object-position: top center;
   display: block;
-  /* slightly dim the screenshots so text pops */
-  filter: brightness(0.75) saturate(0.9);
+  /* clearer screenshots — increased brightness */
+  filter: brightness(0.92) saturate(1.0);
 }
 
 /* ── Dark overlay for readability ── */
@@ -325,21 +325,20 @@ body.home .home-hero-overlay {
   z-index: 1;
   pointer-events: none;
   background:
-    /* Strong dark veil left-of-center where text lives */
+    /* Lighter veil — text area dark, right side images visible */
     linear-gradient(105deg,
-      #0A0D0B 0%,
-      rgba(10, 13, 11, 0.97) 25%,
-      rgba(10, 13, 11, 0.88) 48%,
-      rgba(10, 13, 11, 0.6)  68%,
-      rgba(10, 13, 11, 0.3)  85%,
-      rgba(10, 13, 11, 0.12) 100%
+      rgba(10, 13, 11, 0.98) 0%,
+      rgba(10, 13, 11, 0.90) 30%,
+      rgba(10, 13, 11, 0.60) 55%,
+      rgba(10, 13, 11, 0.22) 78%,
+      rgba(10, 13, 11, 0.08) 100%
     ),
     /* Top & bottom fade to dark */
     linear-gradient(180deg,
-      rgba(10, 13, 11, 0.65) 0%,
-      transparent 15%,
-      transparent 80%,
-      rgba(10, 13, 11, 0.9) 100%
+      rgba(10, 13, 11, 0.55) 0%,
+      transparent 12%,
+      transparent 82%,
+      rgba(10, 13, 11, 0.75) 100%
     );
 }
 
@@ -407,36 +406,64 @@ body.home .min-vh-hero {
   body.home .home-hero {
     min-height: 100svh;
   }
+
+  /* Belts: shifted DOWN so images appear below the text area too */
   body.home .home-hero-belts {
-    inset: -50% -40%;
-    transform: rotate(-6deg) translate3d(0, 0, 0);
+    /* top: 20% pushes belts lower — images start mid-screen, not from very top */
+    inset: 20% -20% -20% -20%;
+    transform: rotate(-4deg) translate3d(0, 0, 0);
     gap: 10px;
   }
-  /* Hide belts 2 & 3 on mobile to reduce GPU load */
-  body.home .home-belt--2,
+
+  /* Show belts 0, 1, 2 on mobile — 3 rows of images */
+  body.home .home-belt--2 {
+    display: flex;
+  }
+  /* Belt 3 hidden to save performance */
   body.home .home-belt--3 {
     display: none;
   }
+
+  /* Card sizes — smaller so they fit nicely as background */
   body.home .home-belt-card {
-    width: clamp(200px, 50vw, 280px);
-    height: clamp(126px, 32vw, 180px);
+    width: clamp(130px, 38vw, 185px);
+    height: clamp(82px, 24vw, 118px);
     border-radius: 10px;
   }
   body.home .home-belt-card--wide {
-    width: clamp(260px, 60vw, 350px);
+    width: clamp(175px, 50vw, 240px);
   }
+
+  /* Slightly dim images on mobile — text must stay clear */
+  body.home .home-belt-card img {
+    filter: brightness(0.70) saturate(0.85);
+  }
+
+  /* Overlay on mobile:
+     - Very dark at TOP where badge + headline + buttons live
+     - Lighter in LOWER half so images peek through behind text
+     - Dark again at the very bottom edge */
   body.home .home-hero-overlay {
     background:
       linear-gradient(180deg,
-        rgba(10, 13, 11, 0.85) 0%,
-        rgba(10, 13, 11, 0.75) 100%
+        rgba(10, 13, 11, 0.98) 0%,
+        rgba(10, 13, 11, 0.95) 35%,
+        rgba(10, 13, 11, 0.70) 60%,
+        rgba(10, 13, 11, 0.40) 80%,
+        rgba(10, 13, 11, 0.55) 100%
       );
   }
+
   body.home .min-vh-hero {
     min-height: calc(100svh - 70px);
     padding-top: 2rem;
     padding-bottom: 3rem;
   }
+
+  /* Smoother animation on mobile */
+  body.home .home-belt--0 .home-belt-track { animation-duration: 65s; }
+  body.home .home-belt--1 .home-belt-track { animation-duration: 80s; }
+  body.home .home-belt--2 .home-belt-track { animation-duration: 55s; }
 }
 
 /* ── Old marquee CSS disabled (kept for reference, overridden) ── */
