@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" width="540" height="340" fill="none">
+  <rect width="540" height="340" rx="16" fill="#0E120F" stroke="#1F2A1F" stroke-width="1.5"/>
+  <rect width="540" height="36" rx="16" fill="#141A14"/>
+  <rect y="24" width="540" height="12" fill="#141A14"/>
+  <line x1="0" y1="36" x2="540" y2="36" stroke="#1F2A1F" stroke-width="1"/>
+  <circle cx="18" cy="18" r="4.5" fill="#FF5F56"/>
+  <circle cx="32" cy="18" r="4.5" fill="#FFBD2E"/>
+  <circle cx="46" cy="18" r="4.5" fill="#27C93F"/>
+  <text x="70" y="22" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#F3F6F0">ApexCRM · Active Deal Pipeline</text>
+  <rect x="390" y="9" width="130" height="20" rx="6" fill="#A3E635"/>
+  <text x="408" y="23" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#0A0D0B">+ New Opportunity</text>
+
+  <!-- 3 Kanban Columns -->
+  <g transform="translate(24, 52)">
+    <!-- Column 1: Qualified -->
+    <rect x="0" y="0" width="154" height="268" rx="8" fill="#121712" stroke="#1F2A1F"/>
+    <text x="12" y="24" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#8A9A8A">Qualified (4)</text>
+    <text x="100" y="24" font-family="'Inter', sans-serif" font-size="10" fill="#A3E635">$380K</text>
+    <!-- Card 1 -->
+    <rect x="10" y="38" width="134" height="66" rx="6" fill="#171F17" stroke="#253425"/>
+    <text x="20" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#F3F6F0">Nordic Retail Group</text>
+    <text x="20" y="74" font-family="'Inter', sans-serif" font-size="9" fill="#8A9A8A">Enterprise Scale</text>
+    <text x="20" y="94" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#A3E635">$120,000</text>
+    <!-- Card 2 -->
+    <rect x="10" y="112" width="134" height="66" rx="6" fill="#171F17" stroke="#253425"/>
+    <text x="20" y="132" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#F3F6F0">Apex Dynamics Corp</text>
+    <text x="20" y="148" font-family="'Inter', sans-serif" font-size="9" fill="#8A9A8A">Annual License</text>
+    <text x="20" y="168" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#A3E635">$85,000</text>
+
+    <!-- Column 2: Proposal Sent -->
+    <rect x="168" y="0" width="154" height="268" rx="8" fill="#121712" stroke="#1F2A1F"/>
+    <text x="180" y="24" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#8A9A8A">Proposal (3)</text>
+    <text x="268" y="24" font-family="'Inter', sans-serif" font-size="10" fill="#A3E635">$640K</text>
+    <!-- Card 3 -->
+    <rect x="178" y="38" width="134" height="66" rx="6" fill="#171F17" stroke="#253425"/>
+    <text x="188" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#F3F6F0">Aura Global Logistics</text>
+    <text x="188" y="74" font-family="'Inter', sans-serif" font-size="9" fill="#8A9A8A">Custom Web Engine</text>
+    <text x="188" y="94" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#A3E635">$240,000</text>
+
+    <!-- Column 3: Closed Won -->
+    <rect x="336" y="0" width="154" height="268" rx="8" fill="#121712" stroke="#1F2A1F"/>
+    <text x="348" y="24" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#A3E635">Closed Won (7)</text>
+    <text x="440" y="24" font-family="'Inter', sans-serif" font-size="10" fill="#A3E635">$1.4M</text>
+    <!-- Card 4 -->
+    <rect x="346" y="38" width="134" height="66" rx="6" fill="#182418" stroke="#344D34"/>
+    <text x="356" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="#F3F6F0">Vanguard Health</text>
+    <text x="356" y="74" font-family="'Inter', sans-serif" font-size="9" fill="#8A9A8A">3-Year Retainer</text>
+    <text x="356" y="94" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#A3E635">$450,000</text>
+  </g>
+</svg>

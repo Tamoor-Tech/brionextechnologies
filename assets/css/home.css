@@ -219,164 +219,230 @@ body.home .btn-whatsapp:focus-visible {
 }
 
 /* =========================================
-   1. HERO SECTION
+   1. HERO SECTION — Mako Digital Belt Background
    ========================================= */
 body.home .home-hero {
   position: relative;
-  padding-top: calc(var(--navbar-height, 80px) + 3.5rem);
-  padding-bottom: 5rem;
+  padding-top: calc(var(--navbar-height, 80px) + 1rem);
+  padding-bottom: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 15% 25%, rgba(163, 230, 53, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 85% 65%, rgba(101, 163, 13, 0.06) 0%, transparent 50%),
-    var(--home-bg);
+  background: var(--home-bg);
+  min-height: 100svh;
 }
 
+/* ── Belts container: full-bleed, tilted, behind everything ── */
+body.home .home-hero-belts {
+  position: absolute;
+  inset: -35% -20%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 24px);
+  transform: rotate(-9deg) translate3d(0, 0, 0);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ── Individual belt row ── */
+body.home .home-belt {
+  display: flex;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* ── Belt track: the sliding strip ── */
+body.home .home-belt-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: clamp(14px, 1.6vw, 22px);
+  will-change: transform;
+}
+
+/* ── Belt 0: Right-to-Left, 55s ── */
+body.home .home-belt--0 .home-belt-track {
+  animation: beltLeft 55s linear infinite;
+}
+
+/* ── Belt 1: Left-to-Right, 70s ── */
+body.home .home-belt--1 .home-belt-track {
+  animation: beltRight 70s linear infinite;
+}
+
+/* ── Belt 2: Right-to-Left, 45s (faster) ── */
+body.home .home-belt--2 .home-belt-track {
+  animation: beltLeft 45s linear infinite;
+}
+
+/* ── Belt 3: Left-to-Right, 85s (slowest) ── */
+body.home .home-belt--3 .home-belt-track {
+  animation: beltRight 85s linear infinite;
+}
+
+/* Seamless infinite scroll keyframes — always moves exactly -50% (half = 1 duplicate) */
+@keyframes beltLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes beltRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* ── Each image card ── */
+body.home .home-belt-card {
+  flex-shrink: 0;
+  width: clamp(280px, 22vw, 400px);
+  height: clamp(170px, 14vw, 250px);
+  border-radius: 14px;
+  border: 1px solid rgba(31, 42, 31, 0.6);
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7);
+  background: var(--home-surface);
+}
+
+/* Wide card variant (16:9-ish) */
+body.home .home-belt-card--wide {
+  width: clamp(380px, 30vw, 540px);
+}
+
+body.home .home-belt-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  /* slightly dim the screenshots so text pops */
+  filter: brightness(0.75) saturate(0.9);
+}
+
+/* ── Dark overlay for readability ── */
+body.home .home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    /* Strong dark veil left-of-center where text lives */
+    linear-gradient(105deg,
+      #0A0D0B 0%,
+      rgba(10, 13, 11, 0.97) 25%,
+      rgba(10, 13, 11, 0.88) 48%,
+      rgba(10, 13, 11, 0.6)  68%,
+      rgba(10, 13, 11, 0.3)  85%,
+      rgba(10, 13, 11, 0.12) 100%
+    ),
+    /* Top & bottom fade to dark */
+    linear-gradient(180deg,
+      rgba(10, 13, 11, 0.65) 0%,
+      transparent 15%,
+      transparent 80%,
+      rgba(10, 13, 11, 0.9) 100%
+    );
+}
+
+/* ── Subtle grid texture over overlay ── */
 body.home .home-hero-grid {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(163, 230, 53, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(163, 230, 53, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);
-  pointer-events: none;
-}
-
-/* Device Mockup Visual (Laptop + Phone) */
-body.home .home-mockup-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 0.5rem;
-}
-
-body.home .home-mockup-glow {
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(163, 230, 53, 0.22) 0%, rgba(101, 163, 13, 0.08) 50%, transparent 70%);
-  filter: blur(50px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Laptop Mockup */
-body.home .home-laptop-frame {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 520px;
-  background: #1B221B;
-  border-radius: 14px 14px 0 0;
-  padding: 10px 10px 0;
-  border: 1px solid #283628;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-}
-
-body.home .home-laptop-camera {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4A5A4A;
-  margin: 0 auto 8px;
-}
-
-body.home .home-laptop-screen {
-  background: #000000;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-}
-
-body.home .home-laptop-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-body.home .home-laptop-base {
-  width: calc(100% + 40px);
-  margin-left: -20px;
-  height: 14px;
-  background: #252F25;
-  border-radius: 0 0 12px 12px;
-  border: 1px solid #364436;
-  border-top: none;
-  position: relative;
   z-index: 2;
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at 20% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 20% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
 }
 
-body.home .home-laptop-base::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 70px;
-  height: 4px;
-  background: #171E17;
-  border-radius: 0 0 4px 4px;
-}
-
-/* Phone Mockup (overlapping) */
-body.home .home-phone-frame {
-  position: absolute;
-  bottom: 0px;
-  right: -10px;
-  width: 140px;
+/* ── Hero text content sits above overlay ── */
+body.home .home-hero-content {
+  position: relative;
   z-index: 3;
-  background: #1B221B;
-  border-radius: 20px;
-  padding: 6px;
-  border: 2px solid #324332;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(163, 230, 53, 0.15);
-  animation: floatPhone 4s ease-in-out infinite alternate;
 }
 
-@keyframes floatPhone {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-8px); }
+/* ── Min-height row so belts are always fully visible ── */
+body.home .min-vh-hero {
+  min-height: calc(100svh - var(--navbar-height, 80px) - 1rem);
+  padding-top: 3rem;
+  padding-bottom: 4rem;
 }
 
-body.home .home-phone-screen {
-  background: #0A0D0B;
-  border-radius: 15px;
-  overflow: hidden;
-  aspect-ratio: 9 / 18;
+/* ── Reduced-motion: freeze all belts ── */
+@media (prefers-reduced-motion: reduce) {
+  body.home .home-belt--0 .home-belt-track,
+  body.home .home-belt--1 .home-belt-track,
+  body.home .home-belt--2 .home-belt-track,
+  body.home .home-belt--3 .home-belt-track {
+    animation: none !important;
+  }
+  body.home .home-belt {
+    overflow-x: auto;
+  }
 }
 
-body.home .home-phone-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
+/* ── Tablet (< 992px) ── */
 @media (max-width: 991.98px) {
-  body.home .home-phone-frame {
-    width: 120px;
-    right: 5px;
+  body.home .home-hero-belts {
+    inset: -40% -30%;
+    transform: rotate(-7deg) translate3d(0, 0, 0);
+  }
+  body.home .home-belt-card {
+    width: clamp(240px, 28vw, 340px);
+    height: clamp(150px, 18vw, 215px);
+  }
+  body.home .home-belt-card--wide {
+    width: clamp(320px, 36vw, 450px);
+  }
+  body.home .min-vh-hero {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
   }
 }
 
-@media (max-width: 575.98px) {
-  body.home .home-laptop-base {
-    width: calc(100% + 20px);
-    margin-left: -10px;
+/* ── Mobile (< 768px) ── */
+@media (max-width: 767.98px) {
+  body.home .home-hero {
+    min-height: 100svh;
   }
-  body.home .home-phone-frame {
-    width: 100px;
-    right: -5px;
+  body.home .home-hero-belts {
+    inset: -50% -40%;
+    transform: rotate(-6deg) translate3d(0, 0, 0);
+    gap: 10px;
+  }
+  /* Hide belts 2 & 3 on mobile to reduce GPU load */
+  body.home .home-belt--2,
+  body.home .home-belt--3 {
+    display: none;
+  }
+  body.home .home-belt-card {
+    width: clamp(200px, 50vw, 280px);
+    height: clamp(126px, 32vw, 180px);
+    border-radius: 10px;
+  }
+  body.home .home-belt-card--wide {
+    width: clamp(260px, 60vw, 350px);
+  }
+  body.home .home-hero-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(10, 13, 11, 0.85) 0%,
+        rgba(10, 13, 11, 0.75) 100%
+      );
+  }
+  body.home .min-vh-hero {
+    min-height: calc(100svh - 70px);
+    padding-top: 2rem;
+    padding-bottom: 3rem;
   }
 }
+
+/* ── Old marquee CSS disabled (kept for reference, overridden) ── */
+/* The .home-hero-marquee-wrapper and .home-marquee-* rules below are
+   preserved as dead-code in case they are needed elsewhere. They do NOT
+   conflict with the new belt background because the old markup is gone. */
 
 /* =========================================
    2. PROOF STRIP (3 Compact Stats)

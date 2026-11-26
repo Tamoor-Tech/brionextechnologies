@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" width="540" height="340" fill="none">
+  <defs>
+    <linearGradient id="chartG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A3E635" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A3E635" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="340" rx="16" fill="#0C100D" stroke="#1F2A1F" stroke-width="1.5"/>
+  <!-- App Top Nav -->
+  <rect width="540" height="42" rx="16" fill="#131813"/>
+  <rect y="30" width="540" height="12" fill="#131813"/>
+  <line x1="0" y1="42" x2="540" y2="42" stroke="#1F2A1F" stroke-width="1"/>
+  <circle cx="20" cy="21" r="5" fill="#A3E635"/>
+  <text x="34" y="25" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800" fill="#F3F6F0">Pulse<tspan fill="#A3E635">Metrics</tspan></text>
+  <rect x="150" y="11" width="160" height="20" rx="5" fill="#0A0D0B" stroke="#1F2A1F"/>
+  <text x="162" y="24" font-family="'Inter', sans-serif" font-size="9" fill="#6B7B6B">Search transactions...</text>
+  <circle cx="480" cy="21" r="10" fill="#1B241B"/>
+  <circle cx="510" cy="21" r="10" fill="#A3E635"/>
+
+  <!-- Left Sidebar icons mini -->
+  <rect x="0" y="42" width="44" height="298" fill="#111611"/>
+  <line x1="44" y1="42" x2="44" y2="340" stroke="#1F2A1F"/>
+  <rect x="12" y="58" width="20" height="20" rx="5" fill="rgba(163,230,53,0.15)"/>
+  <circle cx="22" cy="68" r="4" fill="#A3E635"/>
+  <circle cx="22" cy="100" r="4" fill="#4A5A4A"/>
+  <circle cx="22" cy="130" r="4" fill="#4A5A4A"/>
+  <circle cx="22" cy="160" r="4" fill="#4A5A4A"/>
+
+  <!-- Dashboard Main Body -->
+  <g transform="translate(62, 56)">
+    <!-- Top KPI Cards -->
+    <rect x="0" y="0" width="145" height="66" rx="8" fill="#131813" stroke="#1F2A1F"/>
+    <text x="14" y="22" font-family="'Inter', sans-serif" font-size="9.5" fill="#8A9A8A">TOTAL REVENUE (MRR)</text>
+    <text x="14" y="48" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#F3F6F0">$184,520</text>
+    <rect x="95" y="34" width="40" height="16" rx="8" fill="rgba(163,230,53,0.15)"/>
+    <text x="101" y="45" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="700" fill="#A3E635">+19.2%</text>
+
+    <rect x="160" y="0" width="145" height="66" rx="8" fill="#131813" stroke="#1F2A1F"/>
+    <text x="174" y="22" font-family="'Inter', sans-serif" font-size="9.5" fill="#8A9A8A">ACTIVE CUSTOMERS</text>
+    <text x="174" y="48" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#F3F6F0">3,428</text>
+    <rect x="255" y="34" width="40" height="16" rx="8" fill="rgba(163,230,53,0.15)"/>
+    <text x="262" y="45" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="700" fill="#A3E635">+8.4%</text>
+
+    <rect x="320" y="0" width="140" height="66" rx="8" fill="#131813" stroke="#1F2A1F"/>
+    <text x="334" y="22" font-family="'Inter', sans-serif" font-size="9.5" fill="#8A9A8A">NET CHURN</text>
+    <text x="334" y="48" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#A3E635">0.42%</text>
+
+    <!-- Main Revenue Curve Chart -->
+    <g transform="translate(0, 80)">
+      <rect x="0" y="0" width="460" height="184" rx="10" fill="#121712" stroke="#1F2A1F"/>
+      <text x="18" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#F3F6F0">Monthly Revenue Inflow</text>
+      <text x="370" y="26" font-family="'Inter', sans-serif" font-size="9.5" fill="#A3E635">● Live Telemetry</text>
+
+      <!-- Chart Grid Lines -->
+      <line x1="20" y1="56" x2="440" y2="56" stroke="#1B221B" stroke-dasharray="3 3"/>
+      <line x1="20" y1="96" x2="440" y2="96" stroke="#1B221B" stroke-dasharray="3 3"/>
+      <line x1="20" y1="136" x2="440" y2="136" stroke="#1B221B" stroke-dasharray="3 3"/>
+
+      <!-- Smooth Area Curve -->
+      <path d="M20,140 Q80,120 140,110 T260,80 T360,50 T440,35 L440,160 L20,160 Z" fill="url(#chartG)"/>
+      <path d="M20,140 Q80,120 140,110 T260,80 T360,50 T440,35" fill="none" stroke="#A3E635" stroke-width="2.5"/>
+
+      <!-- Pulse Dot on high point -->
+      <circle cx="440" cy="35" r="5" fill="#A3E635"/>
+      <circle cx="440" cy="35" r="9" stroke="#A3E635" stroke-width="1" opacity="0.6"/>
+    </g>
+  </g>
+</svg>
