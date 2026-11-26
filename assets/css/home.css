@@ -3,22 +3,22 @@
    Scoped strictly under body.home to protect all other pages.
    ========================================================================== */
 
-/* Design System Variables */
+/* Design System Variables — LIGHT THEME */
 body.home {
-  --home-bg: #0A0D0B;
-  --home-surface: #121712;
-  --home-surface-card: #141A14;
-  --home-border: #1F2A1F;
-  --home-border-hover: rgba(163, 230, 53, 0.4);
+  --home-bg: #FFFFFF;
+  --home-surface: #F5F8F2;
+  --home-surface-card: #EEF4E8;
+  --home-border: #D4E4CC;
+  --home-border-hover: rgba(101, 163, 13, 0.5);
   --home-primary: #A3E635;
   --home-primary-hover: #84CC16;
   --home-primary-active: #65A30D;
-  --home-text: #F3F6F0;
-  --home-text-muted: #9AA59A;
-  --home-light-bg: #F7FAF2;
+  --home-text: #0A0D0B;
+  --home-text-muted: #0A0D0B;
+  --home-light-bg: #EEF5E6;
   --home-light-text: #0A0D0B;
-  --home-light-muted: #4A5A4A;
-  --home-light-border: #D6E4CF;
+  --home-light-muted: #0A0D0B;
+  --home-light-border: #C8DCC0;
   --home-whatsapp: #25D366;
   --home-whatsapp-hover: #20BA5A;
   --home-font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -52,8 +52,11 @@ body.home h2, body.home .h2 {
   line-height: 1.2 !important;
 }
 
-body.home p {
-  color: var(--home-text-muted);
+body.home p,
+body.home .lead,
+body.home .text-muted,
+body.home .text-secondary {
+  color: #0A0D0B !important;
   line-height: 1.65;
 }
 
@@ -62,7 +65,7 @@ body.home .text-lime {
 }
 
 body.home .text-gradient-lime {
-  background: linear-gradient(135deg, #F3F6F0 0%, #D4F4A0 55%, #A3E635 100%);
+  background: linear-gradient(135deg, #2D5A0D 0%, #4D7C0F 40%, #65A30D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -98,9 +101,9 @@ body.home .home-badge {
   gap: 0.5rem;
   padding: 0.4rem 1.15rem;
   border-radius: 9999px;
-  background: rgba(163, 230, 53, 0.08);
-  border: 1px solid rgba(163, 230, 53, 0.25);
-  color: #D4F4A0;
+  background: rgba(101, 163, 13, 0.10);
+  border: 1px solid rgba(101, 163, 13, 0.35);
+  color: #2D5A0D;
   font-size: 0.82rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -108,7 +111,7 @@ body.home .home-badge {
   margin-bottom: 1.25rem;
 }
 body.home .home-badge i {
-  color: var(--home-primary);
+  color: #4D7C0F;
   font-size: 0.9rem;
 }
 
@@ -164,9 +167,9 @@ body.home .btn-brionex-secondary {
   font-family: var(--home-font-heading);
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--home-text) !important;
+  color: #0A0D0B !important;
   background: transparent !important;
-  border: 2px solid rgba(163, 230, 53, 0.5) !important;
+  border: 2px solid rgba(101, 163, 13, 0.6) !important;
   border-radius: 10px !important;
   transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
   cursor: pointer;
@@ -176,11 +179,11 @@ body.home .btn-brionex-secondary {
 
 body.home .btn-secondary:hover,
 body.home .btn-brionex-secondary:hover {
-  background: rgba(163, 230, 53, 0.1) !important;
-  border-color: var(--home-primary) !important;
-  color: var(--home-text) !important;
+  background: rgba(101, 163, 13, 0.08) !important;
+  border-color: var(--home-primary-active) !important;
+  color: #0A0D0B !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(163, 230, 53, 0.22);
+  box-shadow: 0 4px 16px rgba(101, 163, 13, 0.18);
 }
 
 body.home .btn-whatsapp {
@@ -325,20 +328,20 @@ body.home .home-hero-overlay {
   z-index: 1;
   pointer-events: none;
   background:
-    /* Lighter veil — text area dark, right side images visible */
+    /* White/light veil left-of-center where text lives */
     linear-gradient(105deg,
-      rgba(10, 13, 11, 0.98) 0%,
-      rgba(10, 13, 11, 0.90) 30%,
-      rgba(10, 13, 11, 0.60) 55%,
-      rgba(10, 13, 11, 0.22) 78%,
-      rgba(10, 13, 11, 0.08) 100%
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.95) 28%,
+      rgba(255, 255, 255, 0.80) 50%,
+      rgba(255, 255, 255, 0.40) 72%,
+      rgba(255, 255, 255, 0.10) 100%
     ),
-    /* Top & bottom fade to dark */
+    /* Top & bottom fade to white */
     linear-gradient(180deg,
-      rgba(10, 13, 11, 0.55) 0%,
-      transparent 12%,
-      transparent 82%,
-      rgba(10, 13, 11, 0.75) 100%
+      rgba(255, 255, 255, 0.60) 0%,
+      transparent 15%,
+      transparent 80%,
+      rgba(255, 255, 255, 0.85) 100%
     );
 }
 
@@ -348,8 +351,8 @@ body.home .home-hero-grid {
   inset: 0;
   z-index: 2;
   background-image:
-    linear-gradient(rgba(163, 230, 53, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(163, 230, 53, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(101, 163, 13, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 163, 13, 0.06) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(ellipse at 20% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
   -webkit-mask-image: radial-gradient(ellipse at 20% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
@@ -439,18 +442,15 @@ body.home .min-vh-hero {
     filter: brightness(0.70) saturate(0.85);
   }
 
-  /* Overlay on mobile:
-     - Very dark at TOP where badge + headline + buttons live
-     - Lighter in LOWER half so images peek through behind text
-     - Dark again at the very bottom edge */
+  /* Overlay on mobile: white/light veil — text clear at top, images peek below */
   body.home .home-hero-overlay {
     background:
       linear-gradient(180deg,
-        rgba(10, 13, 11, 0.98) 0%,
-        rgba(10, 13, 11, 0.95) 35%,
-        rgba(10, 13, 11, 0.70) 60%,
-        rgba(10, 13, 11, 0.40) 80%,
-        rgba(10, 13, 11, 0.55) 100%
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.92) 35%,
+        rgba(255, 255, 255, 0.60) 60%,
+        rgba(255, 255, 255, 0.28) 80%,
+        rgba(255, 255, 255, 0.40) 100%
       );
   }
 
@@ -475,7 +475,7 @@ body.home .min-vh-hero {
    2. PROOF STRIP (3 Compact Stats)
    ========================================= */
 body.home .home-proof-strip {
-  background: #0D120D;
+  background: #F0F7E8;
   border-top: 1px solid var(--home-border);
   border-bottom: 1px solid var(--home-border);
   padding: 2.25rem 0;
@@ -494,7 +494,7 @@ body.home .home-stat-number {
   font-weight: 800;
   line-height: 1;
   color: var(--home-text);
-  background: linear-gradient(135deg, #F3F6F0 0%, #D4F4A0 60%, #A3E635 100%);
+  background: linear-gradient(135deg, #2D5A0D 0%, #4D7C0F 50%, #65A30D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 0.35rem;
@@ -554,8 +554,8 @@ body.home .home-service-card::before {
 body.home .home-service-card:hover {
   transform: translateY(-6px);
   border-color: var(--home-border-hover);
-  background: #161D16;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(163, 230, 53, 0.12);
+  background: #E8F5DA;
+  box-shadow: 0 16px 40px rgba(101, 163, 13, 0.12), 0 0 28px rgba(163, 230, 53, 0.08);
 }
 
 body.home .home-service-card:hover::before {
@@ -597,7 +597,7 @@ body.home .home-service-desc {
 }
 
 body.home .home-service-link {
-  color: var(--home-primary);
+  color: #3F6212;
   font-weight: 600;
   font-size: 0.92rem;
   display: inline-flex;
@@ -608,7 +608,7 @@ body.home .home-service-link {
 }
 
 body.home .home-service-link:hover {
-  color: var(--home-primary-hover);
+  color: #2D5A0D;
   gap: 0.65rem;
 }
 
@@ -627,13 +627,13 @@ body.home .home-project-card {
 body.home .home-project-card:hover {
   transform: translateY(-4px);
   border-color: var(--home-border-hover);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 32px rgba(163, 230, 53, 0.12);
+  box-shadow: 0 20px 48px rgba(101, 163, 13, 0.12), 0 0 32px rgba(163, 230, 53, 0.08);
 }
 
 /* Browser Frame */
 body.home .home-browser-frame {
   position: relative;
-  background: #0A0D0B;
+  background: #F0F5EC;
   overflow: hidden;
   height: 100%;
   display: flex;
@@ -660,7 +660,7 @@ body.home .home-browser-bar {
   align-items: center;
   gap: 0.4rem;
   padding: 0.65rem 1rem;
-  background: #141A14;
+  background: #E8F0E0;
   border-bottom: 1px solid var(--home-border);
   flex-shrink: 0;
 }
@@ -686,8 +686,8 @@ body.home .home-browser-address {
   margin-left: 0.75rem;
   padding: 0.2rem 0.85rem;
   border-radius: 6px;
-  background: #0A0D0B;
-  color: #8A9A8A;
+  background: #FFFFFF;
+  color: #4A5A44;
   font-size: 0.76rem;
   font-family: monospace;
   flex: 1;
@@ -695,19 +695,19 @@ body.home .home-browser-address {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--home-border);
   transition: color 200ms ease, border-color 200ms ease;
 }
 
 body.home .home-project-card:hover .home-browser-address {
-  color: var(--home-primary);
-  border-color: rgba(163, 230, 53, 0.3);
+  color: #4D7C0F;
+  border-color: rgba(101, 163, 13, 0.4);
 }
 
 body.home .home-browser-image-wrap {
   position: relative;
   overflow: hidden;
-  background: #0A0D0B;
+  background: #F5F8F2;
   width: 100%;
   display: flex;
   align-items: center;
@@ -740,9 +740,9 @@ body.home .home-project-pill {
   display: inline-block;
   padding: 0.25rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(163, 230, 53, 0.08);
-  border: 1px solid rgba(163, 230, 53, 0.25);
-  color: var(--home-primary);
+  background: rgba(101, 163, 13, 0.12);
+  border: 1px solid rgba(101, 163, 13, 0.35);
+  color: #2D5A0D;
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -880,13 +880,13 @@ body.home .home-process-bubble {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--home-surface);
-  border: 2px solid rgba(163, 230, 53, 0.4);
+  background: #FFFFFF;
+  border: 2px solid rgba(101, 163, 13, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem;
-  box-shadow: 0 0 0 8px rgba(163, 230, 53, 0.05);
+  box-shadow: 0 0 0 8px rgba(101, 163, 13, 0.06);
   transition: all 250ms ease;
   flex-shrink: 0;
 }
@@ -895,7 +895,7 @@ body.home .home-process-num {
   font-family: var(--home-font-heading);
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--home-primary);
+  color: #3F6212;
   line-height: 1;
 }
 
@@ -931,10 +931,11 @@ body.home .home-process-desc {
     text-align: left;
     gap: 1.25rem;
     padding: 1.35rem;
-    background: var(--home-surface);
+    background: #FFFFFF;
     border: 1px solid var(--home-border);
     border-radius: 14px;
     margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(101, 163, 13, 0.06);
   }
   body.home .home-process-bubble {
     width: 50px;
@@ -969,7 +970,7 @@ body.home .home-testimonial-card {
 body.home .home-testimonial-card:hover {
   transform: translateY(-4px);
   border-color: var(--home-border-hover);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(163, 230, 53, 0.1);
+  box-shadow: 0 16px 36px rgba(101, 163, 13, 0.10), 0 0 24px rgba(163, 230, 53, 0.08);
 }
 
 body.home .home-testimonial-stars {
@@ -983,7 +984,7 @@ body.home .home-testimonial-stars {
 body.home .home-testimonial-quote {
   font-size: 0.96rem;
   line-height: 1.7;
-  color: #D4D9CF;
+  color: #0A0D0B;
   margin-bottom: 1.75rem;
   flex-grow: 1;
 }
@@ -1026,7 +1027,7 @@ body.home .home-testimonial-role {
    7. PRICING TEASER (Light Section #F7FAF2)
    ========================================= */
 body.home .home-pricing-section {
-  background-color: var(--home-light-bg) !important;
+  background-color: #EAF4DC !important;
   color: var(--home-light-text) !important;
 }
 
@@ -1108,7 +1109,7 @@ body.home .home-pricing-price {
 body.home .home-pricing-period {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #556B4F;
+  color: #0A0D0B;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: block;
@@ -1125,7 +1126,7 @@ body.home .home-pricing-features {
 }
 
 body.home .home-pricing-features li {
-  color: #1F2E1E;
+  color: #0A0D0B;
   font-size: 0.94rem;
   padding: 0.45rem 0;
   display: flex;
@@ -1189,13 +1190,13 @@ body.home .home-faq-btn {
 }
 
 body.home .home-faq-btn:not(.collapsed) {
-  background: #172017;
-  color: var(--home-primary) !important;
-  border-left: 4px solid var(--home-primary);
+  background: #E8F5DA;
+  color: #2D5A0D !important;
+  border-left: 4px solid var(--home-primary-active);
 }
 
 body.home .home-faq-body {
-  background: #172017;
+  background: #EFF7E6;
   color: var(--home-text-muted);
   font-size: 0.98rem;
   line-height: 1.7;
@@ -1207,12 +1208,12 @@ body.home .home-faq-body {
    9. FINAL CALL TO ACTION BANNER
    ========================================= */
 body.home .home-cta-banner {
-  background: radial-gradient(circle at 50% 50%, rgba(163, 230, 53, 0.12) 0%, transparent 70%), var(--home-surface);
-  border: 1px solid rgba(163, 230, 53, 0.28);
+  background: radial-gradient(circle at 50% 50%, rgba(163, 230, 53, 0.14) 0%, transparent 70%), #F0F7E8;
+  border: 1px solid rgba(101, 163, 13, 0.3);
   border-radius: 20px;
   padding: 5rem 2rem;
   text-align: center;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 45px rgba(163, 230, 53, 0.1);
+  box-shadow: 0 8px 40px rgba(101, 163, 13, 0.10);
   position: relative;
   overflow: hidden;
 }
@@ -1257,6 +1258,32 @@ body.home .navbar-brand-logo img {
 
 body.home .navbar-brand-logo:hover img {
   transform: scale(1.03);
+}
+
+body.home .footer-brionex,
+body.home .footer-brionex p,
+body.home .footer-brionex div,
+body.home .footer-brionex span:not(.footer-arrow),
+body.home .footer-brionex a,
+body.home .footer-brionex .text-muted,
+body.home .footer-brionex .text-secondary,
+body.home .footer-brionex .text-white,
+body.home .footer-brionex .footer-heading {
+  color: #FFFFFF !important;
+}
+body.home .footer-brionex .footer-links a:hover,
+body.home .footer-brionex .footer-bottom a:hover {
+  color: var(--home-primary) !important;
+}
+body.home .footer-brionex .footer-arrow,
+body.home .footer-brionex .footer-contact-item i {
+  color: var(--home-primary) !important;
+}
+body.home .footer-brionex .social-icon-btn {
+  color: #FFFFFF !important;
+}
+body.home .footer-brionex .social-icon-btn:hover {
+  color: #0A0D0B !important;
 }
 
 body.home .footer-brand-logo,
