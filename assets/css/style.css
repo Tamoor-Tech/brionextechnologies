@@ -409,10 +409,30 @@ a:hover { color: var(--primary-hover); }
 
 /* Dropdown */
 .navbar-brionex .dropdown-menu {
-  background-color: #121712 !important; border: 1px solid #1F2A1F;
-  border-radius: var(--border-radius-md); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  background-color: #121712 !important; border: 1px solid rgba(163, 230, 53, 0.2);
+  border-radius: var(--border-radius-md); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
   padding: .85rem; min-width: 270px;
-  animation: dropFade .25s cubic-bezier(.16,1,.3,1); margin-top: 10px;
+  animation: dropFade .22s cubic-bezier(.16,1,.3,1); margin-top: 4px;
+}
+/* Desktop: Show Services dropdown on hover AND click seamlessly */
+@media (min-width: 992px) {
+  .navbar-brionex .nav-item.dropdown {
+    position: relative;
+  }
+  /* Invisible bridge so mouse never leaves hover zone between link and menu */
+  .navbar-brionex .nav-item.dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+  }
+  .navbar-brionex .nav-item.dropdown:hover > .dropdown-menu,
+  .navbar-brionex .nav-item.dropdown:focus-within > .dropdown-menu {
+    display: block;
+    margin-top: 4px;
+  }
 }
 @keyframes dropFade {
   from { opacity: 0; transform: translateY(8px); }
@@ -430,9 +450,14 @@ a:hover { color: var(--primary-hover); }
   background-color: #172217; color: #FFFFFF !important; transform: translateX(4px);
 }
 .navbar-toggler-brionex {
-  border: 1px solid #1F2A1F; padding: .5rem .75rem;
-  border-radius: var(--border-radius-sm); color: #FFFFFF !important;
-  background: rgba(255,255,255,.06); min-height: 44px; min-width: 44px;
+  border: 1px solid rgba(163, 230, 53, 0.35); padding: .5rem .75rem;
+  border-radius: 10px; color: #FFFFFF !important;
+  background: rgba(163, 230, 53, 0.08); min-height: 44px; min-width: 44px;
+  transition: all var(--transition-fast);
+}
+.navbar-toggler-brionex:hover {
+  background: rgba(163, 230, 53, 0.16);
+  border-color: var(--primary);
 }
 .navbar-toggler-brionex:focus { outline: none; box-shadow: 0 0 0 2px var(--primary); }
 
@@ -1529,18 +1554,68 @@ a:hover { color: var(--primary-hover); }
    Zero Horizontal Jitter / 100% Fluid Mobile
    ========================================= */
 @media (max-width: 991.98px) {
+  /* VIP Mobile Glass Drawer */
   .navbar-brionex .navbar-collapse {
-    background-color: #121712;
-    border: 1px solid #1F2A1F;
-    border-radius: var(--border-radius-md);
-    padding: 1.25rem;
+    background: rgba(10, 14, 11, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(163, 230, 53, 0.28);
+    border-radius: 18px;
+    padding: 1.15rem;
     margin-top: 0.75rem;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(163, 230, 53, 0.08);
+    max-height: calc(100svh - 96px);
+    overflow-y: auto;
+  }
+  .navbar-brionex .navbar-nav {
+    gap: 0.25rem;
+  }
+  .navbar-brionex .nav-link-brionex {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.78rem 1rem !important;
+    border-radius: 10px;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
   .nav-link-brionex.active::after { display: none; }
   .nav-link-brionex.active {
-    background-color: #172217;
-    border-radius: var(--border-radius-sm);
+    background: rgba(163, 230, 53, 0.12);
+    border-left: 3px solid var(--primary);
+    color: #FFFFFF !important;
+    border-radius: 10px;
+  }
+  /* Nested VIP Services Dropdown inside Mobile Menu */
+  .navbar-brionex .dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(163, 230, 53, 0.18);
+    border-radius: 12px;
+    padding: 0.45rem;
+    margin-top: 0.35rem;
+    margin-bottom: 0.5rem;
+    box-shadow: none;
+  }
+  .navbar-brionex .dropdown-item {
+    padding: 0.62rem 0.85rem;
+    font-size: 0.92rem;
+    border-radius: 8px;
+  }
+  .navbar-brionex .dropdown-toggle::after {
+    transition: transform 0.25s ease;
+  }
+  .navbar-brionex .dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
+  /* Full-width VIP CTA in mobile navbar */
+  .navbar-brionex .navbar-nav .btn-primary,
+  .navbar-brionex .navbar-nav .btn-brionex-primary {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 0.96rem !important;
+    justify-content: center;
+    margin-top: 0.35rem;
+    box-shadow: 0 8px 24px rgba(163, 230, 53, 0.3) !important;
   }
   .hero-wrapper {
     padding-top: calc(var(--navbar-height) + 1.5rem);

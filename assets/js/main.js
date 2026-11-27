@@ -17,6 +17,7 @@ const BRIONEX_SOCIAL_CONFIG = {
 document.addEventListener('DOMContentLoaded', () => {
   initStickyNavbar();
   initActiveNav();
+  initServicesDropdownHover();
   initScrollReveal();
   initContactForm();
   initYearAutoUpdate();
@@ -78,6 +79,31 @@ function initActiveNav() {
       });
     });
   }
+}
+
+/**
+ * 2b. Services Dropdown: Show on hover (desktop) AND click (desktop & mobile)
+ */
+function initServicesDropdownHover() {
+  const dropdown = document.querySelector('.navbar-brionex .nav-item.dropdown');
+  if (!dropdown) return;
+  const toggle = dropdown.querySelector('.dropdown-toggle');
+  const menu = dropdown.querySelector('.dropdown-menu');
+  if (!toggle || !menu) return;
+
+  dropdown.addEventListener('mouseenter', () => {
+    if (window.innerWidth >= 992) {
+      menu.classList.add('show');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  dropdown.addEventListener('mouseleave', () => {
+    if (window.innerWidth >= 992) {
+      menu.classList.remove('show');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 /**

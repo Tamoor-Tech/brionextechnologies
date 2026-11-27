@@ -404,66 +404,122 @@ body.home .min-vh-hero {
   }
 }
 
-/* ── Mobile (< 768px) ── */
+/* ── Mobile (< 768px) — Ultra-VIP 3D Split-Stage Showcase ── */
 @media (max-width: 767.98px) {
   body.home .home-hero {
     min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: calc(var(--navbar-height, 80px) + 0.5rem);
+    padding-bottom: 19.5rem;
+    background:
+      radial-gradient(circle at 50% 14%, rgba(163, 230, 53, 0.18) 0%, transparent 52%),
+      linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 54%, #F2F8EA 78%, #E9F4DB 100%);
   }
 
-  /* Belts: shifted DOWN so images appear below the text area too */
+  /* Upper text stage: centered, crisp, editorial */
+  body.home .home-hero-content {
+    text-align: center;
+    padding-top: 0.65rem;
+    padding-bottom: 1.25rem;
+  }
+  body.home .home-hero-content .home-badge {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.38rem 1rem;
+    font-size: 0.74rem;
+    background: rgba(163, 230, 53, 0.14);
+    border-color: rgba(101, 163, 13, 0.38);
+    box-shadow: 0 4px 16px rgba(101, 163, 13, 0.14);
+  }
+  body.home .home-hero-content h1 {
+    font-size: clamp(2.1rem, 8vw, 2.65rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em;
+    text-shadow: none;
+  }
+  body.home .home-hero-content .lead {
+    font-size: 0.96rem !important;
+    line-height: 1.55 !important;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.35rem !important;
+    text-shadow: none;
+  }
+  body.home .home-hero-actions .btn-primary {
+    box-shadow: 0 10px 26px rgba(101, 163, 13, 0.34) !important;
+  }
+  body.home .home-hero-actions .btn-secondary {
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 4px 14px rgba(10, 13, 11, 0.06) !important;
+  }
+  body.home .min-vh-hero {
+    min-height: auto;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Lower Showcase Stage: 3D-tilted studio gallery */
   body.home .home-hero-belts {
-    /* top: 20% pushes belts lower — images start mid-screen, not from very top */
-    inset: 20% -20% -20% -20%;
-    transform: rotate(-4deg) translate3d(0, 0, 0);
-    gap: 10px;
+    top: auto;
+    bottom: -0.75rem;
+    left: -18%;
+    right: -18%;
+    height: 18.5rem;
+    transform: perspective(950px) rotateX(6deg) rotate(-4.5deg) translate3d(0, 0, 0);
+    gap: 13px;
+    justify-content: center;
   }
 
-  /* Show belts 0, 1, 2 on mobile — 3 rows of images */
-  body.home .home-belt--2 {
+  /* Show 2 crisp, prominent belts on mobile for maximum visual impact */
+  body.home .home-belt--0,
+  body.home .home-belt--1 {
     display: flex;
   }
-  /* Belt 3 hidden to save performance */
+  body.home .home-belt--2,
   body.home .home-belt--3 {
     display: none;
   }
 
-  /* Card sizes — smaller so they fit nicely as background */
+  /* Studio-framed showcase cards */
   body.home .home-belt-card {
-    width: clamp(130px, 38vw, 185px);
-    height: clamp(82px, 24vw, 118px);
-    border-radius: 10px;
+    width: clamp(215px, 60vw, 275px);
+    height: clamp(130px, 36vw, 164px);
+    padding: 4px;
+    border-radius: 15px;
+    border: 1.5px solid rgba(101, 163, 13, 0.35);
+    box-shadow:
+      0 18px 36px rgba(10, 13, 11, 0.16),
+      0 4px 12px rgba(101, 163, 13, 0.12);
+    background: #FFFFFF;
   }
   body.home .home-belt-card--wide {
-    width: clamp(175px, 50vw, 240px);
+    width: clamp(260px, 72vw, 325px);
   }
 
-  /* Slightly dim images on mobile — text must stay clear */
+  /* 100% crystal clear, vibrant screenshots inside studio frame */
   body.home .home-belt-card img {
-    filter: brightness(0.70) saturate(0.85);
+    border-radius: 10px;
+    filter: brightness(1.02) contrast(1.04) saturate(1.06);
   }
 
-  /* Overlay on mobile: white/light veil — text clear at top, images peek below */
+  /* Clean fade only above the showcase stage; 0% haze over cards */
   body.home .home-hero-overlay {
     background:
       linear-gradient(180deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(255, 255, 255, 0.92) 35%,
-        rgba(255, 255, 255, 0.60) 60%,
-        rgba(255, 255, 255, 0.28) 80%,
-        rgba(255, 255, 255, 0.40) 100%
+        #FFFFFF 0%,
+        rgba(255, 255, 255, 0.96) 50%,
+        rgba(244, 250, 236, 0.65) 59%,
+        rgba(244, 250, 236, 0.0) 68%,
+        rgba(233, 244, 219, 0.0) 94%,
+        rgba(233, 244, 219, 0.55) 100%
       );
   }
 
-  body.home .min-vh-hero {
-    min-height: calc(100svh - 70px);
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-
-  /* Smoother animation on mobile */
-  body.home .home-belt--0 .home-belt-track { animation-duration: 65s; }
-  body.home .home-belt--1 .home-belt-track { animation-duration: 80s; }
-  body.home .home-belt--2 .home-belt-track { animation-duration: 55s; }
+  /* Smooth balanced motion */
+  body.home .home-belt--0 .home-belt-track { animation-duration: 46s; }
+  body.home .home-belt--1 .home-belt-track { animation-duration: 58s; }
 }
 
 /* ── Old marquee CSS disabled (kept for reference, overridden) ── */
